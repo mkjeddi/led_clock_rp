@@ -38,7 +38,8 @@ def run_clock():
                 if now.second % 2:
                     colon_x = 2 + draw.textlength(now.strftime("%H"), font=font)
                     colon_w = draw.textlength(":", font=font)
-                    draw.rectangle((colon_x, 0, colon_x + colon_w, 7), fill="black")
+                    # rectangle() includes both end coordinates, hence the -1
+                    draw.rectangle((colon_x, 0, colon_x + colon_w - 1, 7), fill="black")
             
             time.sleep(0.5)
 
