@@ -28,11 +28,17 @@ def run_clock():
             # Get the current time
             now = datetime.datetime.now()
             time_str = now.strftime("%H:%M")  # e.g., "14:35"
-            
+
             # Use canvas to draw on the device
             with canvas(device) as draw:
                 # Draw the time string with the selected font, shifted up by 2 pixels
                 draw.text((2, -2), time_str, fill="white", font=font)
+                # Blink the colon: on even seconds it stays, on odd seconds
+                # black out its pixels so the digits never move
+                if now.second % 2:
+                    colon_x = 2 + draw.textlength(now.strftime("%H"), font=font)
+                    colon_w = draw.textlength(":", font=font)
+                    draw.rectangle((colon_x, 0, colon_x + colon_w, 7), fill="black")
             
             time.sleep(0.5)
 
